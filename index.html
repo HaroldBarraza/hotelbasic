@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Conoce nuestro hotel, habitaciones y servicios. Reserva por WhatsApp."
+    />
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+default-src 'self';
+script-src 'self';
+style-src 'self';
+img-src 'self' https:;
+connect-src 'self';
+frame-src https://www.google.com;
+object-src 'none';
+base-uri 'self';
+form-action 'none';
+"
+    />
+
+    <title>Hotel | Bienvenidos</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a href="#inicio" class="brand" id="hotel-name">Hotel</a>
+
+        <nav>
+          <a href="#inicio">Inicio</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#habitaciones">Habitaciones</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a href="#habitaciones" class="btn btn-primary"> Reservar </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-content container">
+          <span class="eyebrow">BIENVENIDOS</span>
+          <h1 id="hero-title">Descubre una nueva experiencia</h1>
+          <p id="hero-description">Tu descanso comienza aquí.</p>
+
+          <a href="#habitaciones" class="btn btn-primary"> Ver habitaciones </a>
+        </div>
+      </section>
+
+      <section class="section container" id="nosotros">
+        <div class="section-heading">
+          <span class="eyebrow">CONÓCENOS</span>
+          <h2 id="about-title">Quiénes somos</h2>
+        </div>
+
+        <p id="about-history" class="about-text"></p>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Nuestra misión</h3>
+            <p id="about-mission"></p>
+          </article>
+
+          <article class="info-card">
+            <h3>Nuestra visión</h3>
+            <p id="about-vision"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section rooms-section" id="habitaciones">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">ALOJAMIENTO</span>
+            <h2>Nuestras habitaciones</h2>
+            <p>Encuentra el espacio perfecto para tu descanso.</p>
+          </div>
+
+          <div class="rooms-grid" id="rooms-container">
+            <p>Cargando habitaciones...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="ubicacion">
+        <div class="section-heading">
+          <span class="eyebrow">ENCUÉNTRANOS</span>
+          <h2>¿Dónde estamos?</h2>
+        </div>
+
+        <p id="hotel-address"></p>
+
+        <a
+          id="maps-link"
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cómo llegar
+        </a>
+
+        <div class="map-container">
+          <iframe
+            id="hotel-map"
+            title="Ubicación del hotel"
+            width="100%"
+            height="400"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+      </section>
+      <div></div>
+
+      <section class="contact-section" id="contacto">
+        <div class="container contact-content">
+          <h2>¿Listo para reservar?</h2>
+          <p>Contáctanos y estaremos encantados de atenderte.</p>
+
+          <p id="contact-phone"></p>
+          <p id="contact-email"></p>
+          <p id="contact-hours"></p>
+
+          <a
+            id="contact-whatsapp"
+            class="btn btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p id="footer-name"></p>
+        <p>© <span id="year"></span> Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <dialog id="room-dialog" class="room-dialog">
+      <button class="close-dialog" id="close-dialog" aria-label="Cerrar">
+        ×
+      </button>
+
+      <div id="room-details"></div>
+    </dialog>
+  </body>
+</html>

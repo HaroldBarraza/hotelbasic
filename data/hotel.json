@@ -1,0 +1,102 @@
+
+{
+  "hotel": {
+    "nombre": "Hotel Paraíso",
+    "eslogan": "Tu descanso, nuestra prioridad",
+    "descripcion": "Disfruta de una experiencia única con comodidad, tranquilidad y una excelente atención.",
+    "logo": "assets/logo.png",
+    "portada": "assets/habitaciones/hotel.jpg",
+    "telefono": "+51987654321",
+    "whatsapp": "51987654321",
+    "direccion": "Puno, Perú",
+    "ubicacion": {
+      "latitud": -15.8402,
+      "longitud": -70.0219,
+      "googleMaps": "https://maps.google.com/?q=-15.8402,-70.0219"
+    },
+    "contacto": {
+      "correo": "reservas@hotelparaiso.com",
+      "telefono": "+51987654321",
+      "horario": "Atención las 24 horas"
+    },
+    "nosotros": {
+      "titulo": "Bienvenidos a nuestro hotel",
+      "historia": "Somos un hotel dedicado a brindar comodidad, tranquilidad y una atención personalizada a nuestros huéspedes.",
+      "mision": "Ofrecer experiencias memorables mediante un servicio de calidad.",
+      "vision": "Ser reconocidos por nuestra hospitalidad y excelencia."
+    },
+    "habitaciones": [
+      {
+        "id": 1,
+        "nombre": "Habitación Simple",
+        "tipo": "Individual",
+        "precio": 80,
+        "moneda": "PEN",
+        "capacidad": 1,
+        "camas": "1 cama individual",
+        "tamano": "18 m²",
+        "imagen": "assets/habitaciones/habitacion1.jpg",
+        "galeria": [
+          "assets/habitaciones/habitacion1.jpg"
+        ],
+        "descripcion": "Habitación cómoda y acogedora, ideal para viajeros individuales.",
+        "servicios": [
+          "WiFi gratuito",
+          "Baño privado",
+          "Agua caliente",
+          "Televisión",
+          "Ropa de cama"
+        ],
+        "disponible": true
+      },
+      {
+        "id": 2,
+        "nombre": "Habitación Matrimonial",
+        "tipo": "Matrimonial",
+        "precio": 130,
+        "moneda": "PEN",
+        "capacidad": 2,
+        "camas": "1 cama matrimonial",
+        "tamano": "25 m²",
+        "imagen": "assets/habitaciones/habitacion2.jpg",
+        "galeria": [
+          "assets/habitaciones/habitacion2.jpg"
+        ],
+        "descripcion": "Un ambiente ideal para parejas que buscan comodidad y privacidad.",
+        "servicios": [
+          "WiFi gratuito",
+          "Baño privado",
+          "Agua caliente",
+          "Televisión",
+          "Armario",
+          "Escritorio"
+        ],
+        "disponible": true
+      },
+      {
+        "id": 3,
+        "nombre": "Habitación Familiar",
+        "tipo": "Familiar",
+        "precio": 200,
+        "moneda": "PEN",
+        "capacidad": 4,
+        "camas": "2 camas dobles",
+        "tamano": "35 m²",
+        "imagen": "assets/habitaciones/habitacion3.jpg",
+        "galeria": [
+          "assets/habitaciones/habitacion3.jpg"
+        ],
+        "descripcion": "Amplia habitación diseñada para familias y grupos pequeños.",
+        "servicios": [
+          "WiFi gratuito",
+          "Baño privado",
+          "Agua caliente",
+          "Televisión",
+          "Armario",
+          "Escritorio"
+        ],
+        "disponible": true
+      }
+    ]
+  }
+}
