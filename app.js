@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 
 const safeText = (element, value) => {
-  element.textContent = String(value ?? "");
+  if (element) element.textContent = String(value ?? "");
 };
 
 function safeImage(url) {
@@ -30,19 +30,16 @@ function safeImage(url) {
 function safeLink(url) {
   try {
     const parsed = new URL(url);
-
     return parsed.protocol === "https:" ? parsed.href : "";
   } catch {
     return "";
   }
 }
 
-function createElement(tag, className, value) {
+function createElement(tag, className = "", value) {
   const element = document.createElement(tag);
-
   if (className) element.className = className;
   if (value !== undefined) element.textContent = String(value);
-
   return element;
 }
 
@@ -80,90 +77,78 @@ function validateData(data) {
     ) {
       throw new Error("Se encontró una habitación inválida.");
     }
-
     ids.add(room.id);
   }
 
   return data.hotel;
 }
 
-let hotel;
+let hotel = null;
 
 function reserveRoom(room) {
-  const phone = hotel.whatsapp;
+  if (!hotel) return;
 
   const message =
     `Hola, estoy interesado en reservar una habitación.\n\n` +
-    `Hotel: ${hotel.nombre}\n` +
-    `Habitación: ${room.nombre}\n` +
-    `Precio referencial: ${room.moneda} ${room.precio}\n` +
-    `Capacidad: ${room.capacidad} personas\n\n` +
+    `🏨 Hotel: ${hotel.nombre}\n` +
+    `🛏️ Habitación: ${room.nombre}\n` +
+    `💰 Precio referencial: ${room.moneda} ${room.precio}\n` +
+    `👥 Capacidad: ${room.capacidad} personas\n\n` +
     `¿Podrían brindarme información sobre disponibilidad?`;
 
-  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
+  const url = `https://wa.me/${hotel.whatsapp}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function renderRooms(rooms) {
   const container = $("rooms-container");
+  if (!container) return;
+
   container.replaceChildren();
 
-  for (const room of rooms) {
-    if (room.disponible !== true) continue;
+  const availableRooms = rooms.filter((room) => room.disponible === true);
 
+  if (availableRooms.length === 0) {
+    container.append(
+      createElement("p", "", "Por el momento no hay habitaciones disponibles.")
+    );
+    return;
+  }
+
+  for (const room of availableRooms) {
     const card = createElement("article", "room-card");
 
     const img = document.createElement("img");
-    img.src = safeImage(room.imagen);
+    img.src = safeImage(room.imagen) || "assets/habitaciones/placeholder.jpg";
     img.alt = room.nombre;
     img.loading = "lazy";
 
     const content = createElement("div", "room-content");
-
     const title = createElement("h3", "", room.nombre);
-
     const description = createElement("p", "", room.descripcion);
-
     const price = createElement(
       "p",
       "room-price",
-      `${room.moneda} ${room.precio.toFixed(2)}`,
+      `${room.moneda} ${room.precio.toFixed(2)}`
     );
-
     const meta = createElement(
       "p",
       "room-meta",
-      `${room.capacidad} personas · ${room.camas} · ${room.tamano}`,
+      `${room.capacidad} personas · ${room.camas} · ${room.tamano}`
     );
 
     const actions = createElement("div", "room-actions");
 
-    const detailsButton = createElement(
-      "button",
-      "btn btn-outline",
-      "Ver detalles",
-    );
-
+    const detailsButton = createElement("button", "btn btn-outline", "Ver detalles");
     detailsButton.type = "button";
-    detailsButton.addEventListener("click", () => {
-      showRoomDetails(room);
-    });
+    detailsButton.addEventListener("click", () => showRoomDetails(room));
 
-    const reserveButton = createElement(
-      "button",
-      "btn btn-primary",
-      "Reservar",
-    );
-
+    const reserveButton = createElement("button", "btn btn-primary", "Reservar");
     reserveButton.type = "button";
-    reserveButton.addEventListener("click", () => {
-      reserveRoom(room);
-    });
-
-    content.append(title, description, price, meta, actions);
+    reserveButton.addEventListener("click", () => reserveRoom(room));
 
     actions.append(detailsButton, reserveButton);
+    content.append(title, description, price, meta, actions);
     card.append(img, content);
     container.append(card);
   }
@@ -171,50 +156,43 @@ function renderRooms(rooms) {
 
 function showRoomDetails(room) {
   const container = $("room-details");
+  const dialog = $("room-dialog");
+  if (!container || !dialog) return;
+
   container.replaceChildren();
 
   const title = createElement("h2", "", room.nombre);
-
   const description = createElement("p", "", room.descripcion);
 
   const image = document.createElement("img");
-  image.src = safeImage(room.galeria[0] || room.imagen);
+  image.src = safeImage(room.galeria?.[0] || room.imagen);
   image.alt = room.nombre;
 
   const price = createElement(
     "h3",
     "room-price",
-    `${room.moneda} ${room.precio.toFixed(2)}`,
+    `${room.moneda} ${room.precio.toFixed(2)}`
   );
 
-  const capacity = createElement(
-    "p",
-    "",
-    `Capacidad: ${room.capacidad} personas`,
-  );
-
+  const capacity = createElement("p", "", `Capacidad: ${room.capacidad} personas`);
   const bed = createElement("p", "", `Camas: ${room.camas}`);
-
   const size = createElement("p", "", `Tamaño: ${room.tamano}`);
 
-  const servicesTitle = createElement("h3", "", "Servicios");
-
+  const servicesTitle = createElement("h3", "", "Servicios incluidos");
   const list = document.createElement("ul");
 
   for (const service of room.servicios) {
-    if (typeof service !== "string") continue;
-
-    list.append(createElement("li", "", service));
+    if (typeof service === "string" && service.trim()) {
+      list.append(createElement("li", "", service));
+    }
   }
 
-  const button = createElement(
-    "button",
-    "btn btn-whatsapp",
-    "Reservar por WhatsApp",
-  );
-
+  const button = createElement("button", "btn btn-whatsapp", "Reservar por WhatsApp");
   button.type = "button";
-  button.addEventListener("click", () => reserveRoom(room));
+  button.addEventListener("click", () => {
+    reserveRoom(room);
+    dialog.close();
+  });
 
   container.append(
     title,
@@ -226,57 +204,55 @@ function showRoomDetails(room) {
     size,
     servicesTitle,
     list,
-    button,
+    button
   );
 
-  $("room-dialog").showModal();
+  dialog.showModal();
 }
 
 function renderHotel(data) {
-  safeText($("hotel-name"), data.nombre);
 
+  safeText($("hotel-name"), data.nombre);
   document.title = `${data.nombre} | Hotel`;
 
   safeText($("hero-title"), data.eslogan);
   safeText($("hero-description"), data.descripcion);
 
-  safeText($("about-title"), data.nosotros.titulo);
-  safeText($("about-history"), data.nosotros.historia);
-  safeText($("about-mission"), data.nosotros.mision);
-  safeText($("about-vision"), data.nosotros.vision);
+
+  safeText($("about-title"), data.nosotros?.titulo);
+  safeText($("about-history"), data.nosotros?.historia);
+  safeText($("about-mission"), data.nosotros?.mision);
+  safeText($("about-vision"), data.nosotros?.vision);
+
 
   safeText($("hotel-address"), data.direccion);
 
-  const mapsUrl = safeLink(data.ubicacion.googleMaps);
-
-  const embedUrl = safeLink(data.ubicacion.mapEmbedUrl);
-
-  if (mapsUrl) {
+  const mapsUrl = safeLink(data.ubicacion?.googleMaps);
+  if (mapsUrl && $("maps-link")) {
     $("maps-link").href = mapsUrl;
   }
 
-  if (embedUrl) {
-    const parsedMapUrl = new URL(embedUrl);
 
-    if (
-      parsedMapUrl.origin === "https://www.google.com" &&
-      parsedMapUrl.pathname === "/maps/embed"
-    ) {
-      $("hotel-map").src = embedUrl;
-    }
-  }
+  safeText($("contact-phone"), data.contacto?.telefono);
+  safeText($("contact-email"), data.contacto?.correo);
+  safeText($("contact-hours"), data.contacto?.horario);
 
-  safeText($("contact-phone"), data.contacto.telefono);
-  safeText($("contact-email"), data.contacto.correo);
-  safeText($("contact-hours"), data.contacto.horario);
 
   const whatsappUrl = `https://wa.me/${data.whatsapp}`;
 
-  $("contact-whatsapp").href = whatsappUrl;
+  if ($("contact-whatsapp")) {
+    $("contact-whatsapp").href = whatsappUrl;
+  }
+
+  const floatingBtn = $("floating-whatsapp");
+  if (floatingBtn) {
+    floatingBtn.href = whatsappUrl;
+  }
+
 
   safeText($("footer-name"), data.nombre);
-
   safeText($("year"), new Date().getFullYear());
+
 
   renderRooms(data.habitaciones);
 }
@@ -297,26 +273,31 @@ async function init() {
     }
 
     const data = await response.json();
-
     hotel = validateData(data);
-
     renderHotel(hotel);
   } catch (error) {
     console.error("Error de carga:", error);
 
-    $("rooms-container").textContent =
-      "No fue posible cargar la información. Intenta nuevamente.";
+    const container = $("rooms-container");
+    if (container) {
+      container.textContent =
+        "No fue posible cargar la información. Intenta nuevamente más tarde.";
+    }
   }
 }
 
-$("close-dialog").addEventListener("click", () => {
-  $("room-dialog").close();
-});
+const closeBtn = $("close-dialog");
+const roomDialog = $("room-dialog");
 
-$("room-dialog").addEventListener("click", (event) => {
-  if (event.target === $("room-dialog")) {
-    $("room-dialog").close();
-  }
-});
+if (closeBtn && roomDialog) {
+  closeBtn.addEventListener("click", () => roomDialog.close());
 
+  roomDialog.addEventListener("click", (event) => {
+    if (event.target === roomDialog) {
+      roomDialog.close();
+    }
+  });
+}
+
+// Iniciar
 init();
