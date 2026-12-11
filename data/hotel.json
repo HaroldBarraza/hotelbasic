@@ -1,4 +1,3 @@
-
 {
   "hotel": {
     "nombre": "Hotel Paraíso",
@@ -21,9 +20,9 @@
     },
     "nosotros": {
       "titulo": "Bienvenidos a nuestro hotel",
-      "historia": "Somos un hotel dedicado a brindar comodidad, tranquilidad y una atención personalizada a nuestros huéspedes.",
-      "mision": "Ofrecer experiencias memorables mediante un servicio de calidad.",
-      "vision": "Ser reconocidos por nuestra hospitalidad y excelencia."
+      "historia": "Somos un hotel dedicado a brindar comodidad, tranquilidad y una atención personalizada a nuestros huéspedes. Nos esforzamos cada día por crear un ambiente acogedor, donde cada visitante se sienta como en casa, disfrute de una experiencia agradable y se lleve recuerdos inolvidables. Nuestro compromiso es ofrecer calidad, calidez y bienestar en cada estadía, porque para nosotros cada huésped es especial.",
+      "mision": "Brindar a nuestros Huéspedes  servicios de calidad, excelencia y modernidad  con una calidez humana  excepcional, y con un nuestro compromiso con la sostenibilidad, trabajo en equipo y profesionalismo.",
+      "vision": "Liderar el mercado hotelero  y concentrar en nuestro hotel la  infraestructura y servicios de confort vanguardista desarrollando productos diferenciados con personalidad propia,  el bienestar  del huésped es nuestra consigna."
     },
     "habitaciones": [
       {
@@ -36,9 +35,7 @@
         "camas": "1 cama individual",
         "tamano": "18 m²",
         "imagen": "assets/habitaciones/habitacion1.jpg",
-        "galeria": [
-          "assets/habitaciones/habitacion1.jpg"
-        ],
+        "galeria": ["assets/habitaciones/habitacion1.jpg"],
         "descripcion": "Habitación cómoda y acogedora, ideal para viajeros individuales.",
         "servicios": [
           "WiFi gratuito",
@@ -59,9 +56,7 @@
         "camas": "1 cama matrimonial",
         "tamano": "25 m²",
         "imagen": "assets/habitaciones/habitacion2.jpg",
-        "galeria": [
-          "assets/habitaciones/habitacion2.jpg"
-        ],
+        "galeria": ["assets/habitaciones/habitacion2.jpg"],
         "descripcion": "Un ambiente ideal para parejas que buscan comodidad y privacidad.",
         "servicios": [
           "WiFi gratuito",
@@ -83,9 +78,29 @@
         "camas": "2 camas dobles",
         "tamano": "35 m²",
         "imagen": "assets/habitaciones/habitacion3.jpg",
-        "galeria": [
-          "assets/habitaciones/habitacion3.jpg"
+        "galeria": ["assets/habitaciones/habitacion3.jpg"],
+        "descripcion": "Amplia habitación diseñada para familias y grupos pequeños.",
+        "servicios": [
+          "WiFi gratuito",
+          "Baño privado",
+          "Agua caliente",
+          "Televisión",
+          "Armario",
+          "Escritorio"
         ],
+        "disponible": true
+      },
+      {
+        "id": 4,
+        "nombre": "Suite",
+        "tipo": "Suite",
+        "precio": 500,
+        "moneda": "PEN",
+        "capacidad": 4,
+        "camas": "2 camas dobles",
+        "tamano": "35 m²",
+        "imagen": "assets/habitaciones/habitacion3.jpg",
+        "galeria": ["assets/habitaciones/habitacion3.jpg"],
         "descripcion": "Amplia habitación diseñada para familias y grupos pequeños.",
         "servicios": [
           "WiFi gratuito",
